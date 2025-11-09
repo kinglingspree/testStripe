@@ -1,0 +1,8 @@
+REPLACE_WITH_STRIPE_PROVIDED_FILE_CONTENT
+
+# 说明：
+# 1) 到 Stripe Dashboard > Payments > Apple Pay，添加你的真实域名（例如 yourdomain.com）。
+# 2) Stripe 会提供一份 apple-developer-merchantid-domain-association 文件。
+# 3) 将该文件的原始内容完整覆盖此占位文件（不要添加或修改任何字符）。
+# 4) 通过 https://yourdomain.com/.well-known/apple-developer-merchantid-domain-association 可以公开访问。
+# 5) Apple 的验证要求该文件在公网 443 端口可达；本地 3001 端口或 hosts 映射无法通过苹果的远程验证。

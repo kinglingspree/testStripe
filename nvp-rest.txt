@@ -1,0 +1,90 @@
+Below are the mapping relationships between PayPal NVP API response and REST API response, please note:
+1. For fields with no direct correspondence, please assign null
+2. If the REST response is a list rather than a string type, please use methods like toString() to convert it
+3. When retrieving values from the response, check for null values, especially for arrays - check if they are empty. If they are empty or don't exist, assign the zero value for that data type
+
+
+//  SetExpressCheckout -> /checkout/orders
+TOKEN -> id
+
+// DoExpressCheckoutPayment -> /v2/checkout/orders/{order id}/capture
+TOKEN -> id
+SUCCESSPAGEREDIRECTREQUESTED -> (No direct corresponding field.)
+TIMESTAMP -> captures[0].create_time, captures[0].update_time
+CORRELATIONID -> (No direct corresponding field.)
+ACK -> (No direct corresponding field. Generally indicates whether the API request was successful.)
+VERSION -> (No direct corresponding field.)
+BUILD -> (No direct corresponding field.)
+INSURANCEOPTIONSELECTED -> (No direct corresponding field.)
+SHIPPINGOPTIONISDEFAULT -> (No direct corresponding field.)
+PAYMENTINFO_0_TRANSACTIONID -> captures[0].id
+PAYMENTINFO_0_TRANSACTIONTYPE -> (No direct corresponding field. indicates the transaction type.)
+PAYMENTINFO_0_PAYMENTTYPE -> (No direct corresponding field.indicates the payment type.)
+PAYMENTINFO_0_ORDERTIME -> captures[0].create_time
+PAYMENTINFO_0_AMT -> captures[0].amount.value
+PAYMENTINFO_0_FEEAMT -> captures[0].seller_receivable_breakdown.paypal_fee.value
+PAYMENTINFO_0_TAXAMT -> (No direct corresponding field.)
+PAYMENTINFO_0_CURRENCYCODE -> captures[0].amount.currency_code
+PAYMENTINFO_0_PAYMENTSTATUS -> captures[0].status
+PAYMENTINFO_0_PENDINGREASON -> (No direct corresponding field.)
+PAYMENTINFO_0_REASONCODE -> (No direct corresponding field.)
+PAYMENTINFO_0_PROTECTIONELIGIBILITY -> captures[0].seller_protection.status
+PAYMENTINFO_0_PROTECTIONELIGIBILITYTYPE -> captures[0].seller_protection.dispute_categories.toString()
+PAYMENTINFO_0_SELLERPAYPALACCOUNTID -> purchase_units[0].payee.email_address
+PAYMENTINFO_0_SECUREMERCHANTACCOUNTID -> (No direct corresponding field.)
+PAYMENTINFO_0_ERRORCODE -> (No direct corresponding field.)
+PAYMENTINFO_0_ACK -> (No direct corresponding field.)
+
+// GetExpressCheckoutDetails -> /v2/checkout/orders/4U522908G15127805
+TOKEN -> id
+SUCCESSPAGEREDIRECTREQUESTED -> (No direct corresponding field.)
+TIMESTAMP -> captures[0].create_time, captures[0].update_time
+CORRELATIONID -> (No direct corresponding field.)
+ACK -> (No direct corresponding field. generally indicates whether the API request was successful.)
+VERSION -> (No direct corresponding field.)
+BUILD -> (No direct corresponding field.)
+EMAIL -> payer.email_address
+PAYERID -> payer.payer_id
+PAYERSTATUS -> payment_source.paypal.account_status
+FIRSTNAME -> payer.name.given_name
+LASTNAME -> payer.name.surname
+COUNTRYCODE -> payer.address.country_code
+SHIPTONAME -> purchase_units[0].shipping.name.full_name
+SHIPTOSTREET -> purchase_units[0].shipping.address.address_line_1
+SHIPTOSTREET2 -> purchase_units[0].shipping.address.address_line_2
+SHIPTOCITY -> purchase_units[0].shipping.address.admin_area_2
+SHIPTOSTATE -> purchase_units[0].shipping.address.admin_area_1
+SHIPTOZIP -> purchase_units[0].shipping.address.postal_code
+SHIPTOCOUNTRYCODE -> purchase_units[0].shipping.address.country_code
+SHIPTOCOUNTRYNAME -> (No direct corresponding field.)
+ADDRESSSTATUS -> (No direct corresponding field.)
+CURRENCYCODE -> purchase_units[0].amount.currency_code
+AMT -> purchase_units?.[0].amount.value
+SHIPPINGAMT -> (No direct corresponding field.But it may be in the breakdown.)
+HANDLINGAMT -> (No direct corresponding field.)
+TAXAMT -> (No direct corresponding field.)
+INSURANCEAMT -> (No direct corresponding field.)
+SHIPDISCAMT -> (No direct corresponding field.)
+TRANSACTIONID -> captures[0].id
+INSURANCEOPTIONOFFERED -> (No direct corresponding field.)
+PAYMENTREQUEST_0_CURRENCYCODE -> purchase_units[0].amount.currency_code
+PAYMENTREQUEST_0_AMT -> purchase_units?.[0].amount.value
+PAYMENTREQUEST_0_SHIPPINGAMT -> (No direct corresponding field.)
+PAYMENTREQUEST_0_HANDLINGAMT -> (No direct corresponding field.)
+PAYMENTREQUEST_0_TAXAMT -> (No direct corresponding field.)
+PAYMENTREQUEST_0_INSURANCEAMT -> (No direct corresponding field.)
+PAYMENTREQUEST_0_SHIPDISCAMT -> (No direct corresponding field.)
+PAYMENTREQUEST_0_TRANSACTIONID -> captures[0].id
+PAYMENTREQUEST_0_SELLERPAYPALACCOUNTID -> purchase_units[0].payee.email_address
+PAYMENTREQUEST_0_INSURANCEOPTIONOFFERED -> (No direct corresponding field.)
+PAYMENTREQUEST_0_SHIPTONAME -> purchase_units[0].shipping.name.full_name
+PAYMENTREQUEST_0_SHIPTOSTREET -> purchase_units[0].shipping.address.address_line_1
+PAYMENTREQUEST_0_SHIPTOSTREET2 -> purchase_units[0].shipping.address.address_line_2
+PAYMENTREQUEST_0_SHIPTOCITY -> purchase_units[0].shipping.address.admin_area_2
+PAYMENTREQUEST_0_SHIPTOSTATE -> purchase_units[0].shipping.address.admin_area_1
+PAYMENTREQUEST_0_SHIPTOZIP -> purchase_units[0].shipping.address.postal_code
+PAYMENTREQUEST_0_SHIPTOCOUNTRYCODE -> purchase_units[0].shipping.address.country_code
+PAYMENTREQUEST_0_SHIPTOCOUNTRYNAME -> (No direct corresponding field.)
+PAYMENTREQUEST_0_ADDRESSSTATUS -> (No direct corresponding field.)
+PAYMENTREQUESTINFO_0_TRANSACTIONID -> captures[0].id
+PAYMENTREQUESTINFO_0_ERRORCODE -> (No direct corresponding field.generally indicates the API error code.)
